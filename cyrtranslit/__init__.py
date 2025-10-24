@@ -3,6 +3,7 @@ from .mapping import TRANSLIT_DICT
 import sys
 
 def __encode_utf8(_string):
+    """TODO: Implement this function"""
     if sys.version_info < (3, 0):
         return _string.encode('utf-8')
     else:
