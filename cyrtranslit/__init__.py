@@ -169,7 +169,28 @@ def to_cyrillic(string_to_transliterate, lang_code='sr'):
 
       
 def supported():
-    ''' Returns list of supported languages, sorted alphabetically.
+    """ Returns list of supported languages, sorted alphabetically.
     :return:
-    '''
-    return sorted(TRANSLIT_DICT.keys())
+    """
+    languages = [
+        'c',
+        'cpp',
+        'csharp',
+        'css',
+        'go',
+        'html',
+        'java',
+        'javascript',
+        'json',
+        'kotlin',
+        'php',
+        'python',
+        'ruby',
+        'rust',
+        'sql',
+        'swift',
+        'typescript',
+        'xml',
+        'yaml'
+    ]
+    return sorted(languages)
