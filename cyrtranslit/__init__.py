@@ -39,9 +39,6 @@ def to_latin(string_to_transliterate, lang_code='sr'):
         # Initialize the output latin string variable
         latinized_str = ''
 
-        # Transliterate by traversing the input string character by character.
-        string_to_transliterate = __decode_utf8(string_to_transliterate)
-
 
         for c in string_to_transliterate:
 
@@ -53,7 +50,7 @@ def to_latin(string_to_transliterate, lang_code='sr'):
             # If character is not in character transliteration dictionary,
             # it is most likely a number or a special character so just keep it.
             else:
-                latinized_str += c
+                pass
 
         # Return the transliterated string.
         return __encode_utf8(latinized_str)
