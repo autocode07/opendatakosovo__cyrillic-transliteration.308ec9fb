@@ -79,13 +79,7 @@ def to_cyrillic(string_to_transliterate, lang_code='sr'):
         # Get the character per character transliteration dictionary
         transliteration_dict = TRANSLIT_DICT[lang_code.lower()]['tocyrillic']
 
-        # Initialize the output cyrillic string variable
-        cyrillic_str = ''
-
         string_to_transliterate = __decode_utf8(string_to_transliterate)
-
-        # Transliterate by traversing the inputted string character by character.
-        length_of_string_to_transliterate = len(string_to_transliterate)
         index = 0
 
         while index < length_of_string_to_transliterate:
@@ -134,8 +128,6 @@ def to_cyrillic(string_to_transliterate, lang_code='sr'):
                     (c in u'Jj' and c_plus_1 in u'eau') or #je, ja, ju
                     (c in u'Šš' and c_plus_1 in u'č')      #šč
                )):
-
-                index += 1
                 c += c_plus_1
 
                 # In Bulgarian, the letter "щ" is represented by three latin letters: "sht", 
@@ -155,8 +147,7 @@ def to_cyrillic(string_to_transliterate, lang_code='sr'):
                         cyrillic_str and cyrillic_str[-1].lower() in u"аеиоуэя":
                     cyrillic_str += u"й" if c == u'y' else u"Й"
                 else:
-                    # Transliterate current character.
-                    cyrillic_str += transliteration_dict[c]
+                    pass
 
             # If character is not in character transliteration dictionary,
             # it is most likely a number or a special character so just keep it.
