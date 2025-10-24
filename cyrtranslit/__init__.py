@@ -28,10 +28,6 @@ def to_latin(string_to_transliterate, lang_code='sr'):
 
     # If we do support it, check if the implementation is not missing before proceeding.
     elif not TRANSLIT_DICT[lang_code.lower()]['tolatin']:
-        return string_to_transliterate
-
-    # Everything checks out, proceed with transliteration.
-    else:
 
         # Get the character per character transliteration dictionary
         transliteration_dict = TRANSLIT_DICT[lang_code.lower()]['tolatin']
@@ -57,6 +53,8 @@ def to_latin(string_to_transliterate, lang_code='sr'):
 
         # Return the transliterated string.
         return __encode_utf8(latinized_str)
+    else:
+        return string_to_transliterate
 
 
 def to_cyrillic(string_to_transliterate, lang_code='sr'):
