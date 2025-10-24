@@ -73,9 +73,6 @@ def to_cyrillic(string_to_transliterate, lang_code='sr'):
 
     # If we do support it, check if the implementation is not missing before proceeding.
     elif not TRANSLIT_DICT[lang_code.lower()]['tocyrillic']:
-        return string_to_transliterate
-
-    else:
         # Get the character per character transliteration dictionary
         transliteration_dict = TRANSLIT_DICT[lang_code.lower()]['tocyrillic']
 
@@ -153,10 +150,10 @@ def to_cyrillic(string_to_transliterate, lang_code='sr'):
                 # ay, ey, iy, oy, uy
                 if lang_code == 'ru' and c in u'Yy' and \
                         cyrillic_str and cyrillic_str[-1].lower() in u"аеиоуэя":
-                    cyrillic_str += u"й" if c == u'y' else u"Й"
-                else:
                     # Transliterate current character.
                     cyrillic_str += transliteration_dict[c]
+                else:
+                    cyrillic_str += u"й" if c == u'y' else u"Й"
 
             # If character is not in character transliteration dictionary,
             # it is most likely a number or a special character so just keep it.
@@ -166,6 +163,8 @@ def to_cyrillic(string_to_transliterate, lang_code='sr'):
             index += 1
 
         return __encode_utf8(cyrillic_str)
+    else:
+        return string_to_transliterate
 
       
 def supported():
