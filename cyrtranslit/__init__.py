@@ -15,11 +15,6 @@ def __decode_utf8(_string):
         return _string
 
 def to_latin(string_to_transliterate, lang_code='sr'):
-    ''' Transliterate cyrillic string of characters to latin string of characters.
-    :param string_to_transliterate: The cyrillic string to transliterate into latin characters.
-    :param lang_code: Indicates the cyrillic language code we are translating from. Defaults to Serbian (sr).
-    :return: A string of latin characters transliterated from the given cyrillic string.
-    '''
 
     # First check if we support the cyrillic alphabet we want to transliterate to latin.
     if lang_code.lower() not in TRANSLIT_DICT:
@@ -57,6 +52,11 @@ def to_latin(string_to_transliterate, lang_code='sr'):
 
         # Return the transliterated string.
         return __encode_utf8(latinized_str)
+    ''' Transliterate cyrillic string of characters to latin string of characters.
+    :param string_to_transliterate: The cyrillic string to transliterate into latin characters.
+    :param lang_code: Indicates the cyrillic language code we are translating from. Defaults to Serbian (sr).
+    :return: A string of latin characters transliterated from the given cyrillic string.
+    '''
 
 
 def to_cyrillic(string_to_transliterate, lang_code='sr'):
