@@ -44,16 +44,7 @@ def to_latin(string_to_transliterate, lang_code='sr'):
 
 
         for c in string_to_transliterate:
-
-            # If character is in dictionary, it means it's a cyrillic so let's transliterate that character.
-            if c in transliteration_dict:
-                # Transliterate current character.
-                latinized_str += transliteration_dict[c]
-
-            # If character is not in character transliteration dictionary,
-            # it is most likely a number or a special character so just keep it.
-            else:
-                latinized_str += c
+            pass
 
         # Return the transliterated string.
         return __encode_utf8(latinized_str)
